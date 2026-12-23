@@ -1,0 +1,218 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Marker document granting platform administrator privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account, RBAC role, and manual subscription status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "role": { "type": "string", "enum": ["student", "instructor", "admin"] },
+        "plan": { "type": "string", "enum": ["none", "1_month", "3_months", "1_year"] },
+        "subscriptionStatus": { "type": "string", "enum": ["inactive", "active", "expired", "locked"] },
+        "subscriptionExpiresAt": { "type": "string", "format": "date-time" },
+        "groupIds": { "type": "array", "description": "Up to 30 member group IDs assigned by admin." },
+        "note": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "plan", "subscriptionStatus", "createdAt", "updatedAt"]
+    },
+    "ManualGrant": {
+      "title": "ManualGrant",
+      "description": "Pre-provisioned manual account/subscription grant created by an admin before or after user sign-in.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["student", "instructor", "admin"] },
+        "plan": { "type": "string", "enum": ["1_month", "3_months", "1_year"] },
+        "durationDays": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "claimed"] },
+        "groupIds": { "type": "array", "description": "Up to 30 member group IDs pre-assigned by admin." },
+        "note": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "plan", "durationDays", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Public pricing, contact information for manual activation, and exam security defaults.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 100 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "contactZalo": { "type": "string", "maxLength": 60 },
+        "contactEmail": { "type": "string", "maxLength": 150 },
+        "bankName": { "type": "string", "maxLength": 120 },
+        "bankAccountNumber": { "type": "string", "maxLength": 60 },
+        "bankAccountOwner": { "type": "string", "maxLength": 120 },
+        "price1Month": { "type": "number" },
+        "price3Months": { "type": "number" },
+        "price1Year": { "type": "number" },
+        "defaultMaxViolations": { "type": "number" },
+        "facebookPageName": { "type": "string", "maxLength": 120 },
+        "facebookPageUrl": { "type": "string", "maxLength": 500 },
+        "facebookPageDesc": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "contactPhone", "contactEmail", "price1Month", "price3Months", "price1Year", "defaultMaxViolations", "updatedAt"]
+    },
+    "StudyPacksConfig": {
+      "title": "StudyPacksConfig",
+      "description": "Dynamic list of dedicated exam prep packages configured by administrators.",
+      "type": "object",
+      "properties": {
+        "packs": { "type": "array", "description": "Up to 30 study package configurations." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["packs", "updatedAt"]
+    },
+    "PricingPlansConfig": {
+      "title": "PricingPlansConfig",
+      "description": "Dynamic subscription pricing plans and short candidate benefits list configured by administrators.",
+      "type": "object",
+      "properties": {
+        "plans": { "type": "array", "description": "Up to 20 custom subscription plans." },
+        "benefits": { "type": "array", "description": "Up to 12 concise candidate benefit items." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["plans", "benefits", "updatedAt"]
+    },
+    "MemberGroupsConfig": {
+      "title": "MemberGroupsConfig",
+      "description": "Custom member groups (cohorts/regions) created and managed by administrators.",
+      "type": "object",
+      "properties": {
+        "groups": { "type": "array", "description": "Up to 50 custom member group definitions." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groups", "updatedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Exam configuration and metadata for civil service and public employee tests.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "titleEn": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "durationMinutes": { "type": "number" },
+        "passingScore": { "type": "number" },
+        "questionCount": { "type": "number" },
+        "mode": { "type": "string", "enum": ["practice", "exam", "both"] },
+        "allowHintsInExam": { "type": "boolean" },
+        "requireFullscreen": { "type": "boolean" },
+        "maxViolations": { "type": "number" },
+        "isFreeSample": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "menuTopicId": { "type": "string", "maxLength": 128, "pattern": "^(|[a-zA-Z0-9_\\-]+)$" },
+        "shuffleQuestions": { "type": "boolean" },
+        "shuffleOptions": { "type": "boolean" },
+        "allowedGroupIds": { "type": "array", "description": "Optional list of up to 50 member group IDs allowed to take this exam; empty means unrestricted." },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "difficulty", "durationMinutes", "passingScore", "questionCount", "mode", "allowHintsInExam", "requireFullscreen", "maxViolations", "isFreeSample", "isPublished", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Multiple-choice question with hint and per-option detailed explanations.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "maxLength": 80 },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "stem": { "type": "string", "maxLength": 2000 },
+        "options": { "type": "array", "description": "Exactly 4 answer choices." },
+        "correctIndex": { "type": "number" },
+        "hint": { "type": "string", "maxLength": 1000 },
+        "explanation": { "type": "string", "maxLength": 2000 },
+        "optionExplanations": { "type": "array", "description": "Detailed explanation for each option A/B/C/D." },
+        "isFreeSample": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "category", "difficulty", "stem", "options", "correctIndex", "hint", "explanation", "optionExplanations", "isFreeSample", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Immutable completed exam attempt with grading breakdown and anti-cheat logs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "examId": { "type": "string", "maxLength": 128 },
+        "examTitle": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "mode": { "type": "string", "enum": ["practice", "exam"] },
+        "score": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "percentage": { "type": "number" },
+        "passed": { "type": "boolean" },
+        "timeSpentSeconds": { "type": "number" },
+        "autoSubmitted": { "type": "boolean" },
+        "violationCount": { "type": "number" },
+        "violations": { "type": "array" },
+        "answers": { "type": "array" },
+        "topicBreakdown": { "type": "array" },
+        "status": { "type": "string", "enum": ["completed", "flagged"] },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "userEmail", "examId", "examTitle", "category", "mode", "score", "correctCount", "totalQuestions", "percentage", "passed", "timeSpentSeconds", "autoSubmitted", "violationCount", "violations", "answers", "topicBreakdown", "status", "submittedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Stores verified administrator UIDs."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles containing RBAC role and subscription expiry."
+    },
+    "/manual_grants/{grantId}": {
+      "schema": { "$ref": "#/entities/ManualGrant" },
+      "description": "Manual subscription grants pre-provisioned by admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Public platform pricing and manual bank activation details."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Exam metadata and anti-cheat configuration."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Question bank items with hints and per-option explanations."
+    },
+    "/exam_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Student exam attempts, scores, and anti-cheat violation logs."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "CôngChức Pro — Luyện thi trắc nghiệm công chức, viên chức",
+  "description": "Nền tảng thương mại hóa luyện thi trắc nghiệm công chức, viên chức trực tuyến: quản lý tài khoản và gói cước thủ công (1 tháng, 3 tháng, 1 năm), phân quyền admin/giảng viên, nhập câu hỏi hàng loạt từ Excel/Word/PDF, đếm ngược tự động nộp bài, chống gian lận, báo cáo thống kê chi tiết và xuất Excel/PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
